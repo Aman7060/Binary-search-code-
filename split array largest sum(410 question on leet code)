@@ -1,0 +1,58 @@
+here is the code for a leet code question 410(split array largest sum)
+it is the simplest code to apply binary search and a better intution .
+
+We are asked to split the array into k contiguous subarrays such that the maximum subarray sum is minimized.
+Instead of trying all possible splits (which is exponential), we observe that:
+
+The minimum possible answer must be the maximum element in the array (since each subarray must contain at least one element).
+
+The maximum possible answer is the sum of the entire array (when no split is done).
+
+This gives us a search space of answers, not indices.
+
+💡 Key Observation
+
+If we fix a value X as the maximum allowed subarray sum:
+
+We can greedily count how many subarrays are required such that no subarray exceeds X.
+
+If the required number of subarrays is ≤ k, then X is a valid (possibly large) answer.
+
+If it is > k, then X is too small.
+
+This monotonic behavior makes the problem suitable for Binary Search on Answer.
+
+this is the code below-
+
+int bagfiller(vector<int> arr,int limit ){
+    int count=1;
+    int sum=0;
+    for(int i=0;i<arr.size();i++){
+        if(sum+arr[i]>limit){
+            count++;
+            sum=arr[i];
+        }
+        else{
+            sum +=arr[i];
+        }
+    }
+    return count;
+}
+class Solution {
+public:
+    int splitArray(vector<int>& nums, int k) {
+        int low= *max_element(nums.begin(),nums.end());
+        int high= accumulate(nums.begin(),nums.end(),0);
+        while(low<=high){
+            int mid=(low+high)/2;
+            int bag=bagfiller(nums,mid);
+            if(bag<=k){
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
+        }
+        return low;
+    }
+};
