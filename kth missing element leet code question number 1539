@@ -1,0 +1,59 @@
+The given array is sorted in strictly increasing order and contains only positive integers.
+If no numbers were missing, then the value at index i (0-based) would be exactly i + 1.
+
+Therefore, the number of missing positive integers before index i can be calculated as:
+
+missing = arr[i] - (i + 1)
+
+
+This formula gives the count of positive numbers that are absent up to that position.
+
+🔍 Key Insight
+
+As the index increases, the number of missing elements also increases monotonically.
+Because of this monotonic behavior and the sorted nature of the array, binary search can be applied efficiently.
+
+🚀 Binary Search Approach
+
+The goal is to find the smallest index where the count of missing numbers is greater than or equal to k.
+
+If missing < k, the kth missing number lies to the right, so move low = mid + 1
+
+If missing ≥ k, there are already enough missing numbers, so move high = mid - 1
+
+This helps narrow down the search space efficiently.
+
+✅ Final Result
+
+After the binary search completes, the value of low represents how many numbers from the array are before the kth missing number.
+
+Thus, the kth missing positive number is:
+
+low + k
+
+⏱️ Complexity Analysis
+
+Time Complexity: O(log n)
+
+Space Complexity: O(1)
+
+
+here is the code below attached -
+  class Solution {
+public:
+    int findKthPositive(vector<int>& arr, int k) {
+        int low=0;
+        int high=arr.size()-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            int missing=arr[mid]-(mid+1);
+            if(missing<k){
+                low=mid+1;
+            }
+            else{
+                high=mid-1;
+            }
+        }
+        return low+k;
+    }
+};
